@@ -1,5 +1,5 @@
-;; qt-wasm: pin moved from 6917300a (9.2.0.5) to the v9.3 release commit
-;; (racket/racket tag v9.3 = bbf7dea8) so the host Racket 9.3 matches the tree.
+;; qt-wasm-9.4: pin at the v9.4 release commit (racket/racket tag v9.4 = 4b7b4b26), matching the host Racket 9.4.
+;; Branch qt-wasm stays at v9.3 (bbf7dea8).
 ;; Pinned upstream Racket commit that this port's patches/overlay apply onto.
 ;; A Racket-readable hash (read with `read` in build/config.rkt).
 ;;
@@ -12,10 +12,10 @@
   ;; Package catalog matching the pinned release. Packages must resolve here, NOT via the
   ;; default catalog (pkgs.racket-lang.org tracks development, e.g. draw-lib needing base 9.3.0.2
   ;; against a 9.3 tree, fetched over git:// from GitHub).
-  (catalog . "https://download.racket-lang.org/releases/9.3/catalog/")
-  (sha . "bbf7dea831df95922db23aaa51e13eed17dcf881")
-  (date . "2026-08-10T20:02:42-06:00")
-  (subject . "Update version number for the v9.3 release")
+  (catalog . "https://download.racket-lang.org/releases/9.4/catalog/")
+  (sha . "4b7b4b263ce678bde0c1c124d0bac2cdd7a73bc9")
+  (date . "2026-12-22T04:04:03Z")
+  (subject . "Update version number for the v9.4 release")
   (fork-provenance . #hash(
     (origin . "git@github.com:bradlord/racket-wasm-backend.git")
     (branch . "wasm-backend-full-history")))

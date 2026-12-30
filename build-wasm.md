@@ -3102,3 +3102,20 @@ Racket scheduler spun at ~100% of a core while idle (measured: a bare `(let loop
 linked in, `rktio_sleep` calls it (capped to 1 s) and returns; the hook must sleep up to `secs` and return early when work arrives. qt-shim/wasm implements it with a
 condition variable signalled by the callback queue. Without a hook behaviour is unchanged (the stock runtime/node builds are not affected). Result: 105% -> ~1% idle.
 
+## qt-wasm-9.4: Racket 9.4 (2026-12-30, macOS arm64)
+
+Branch `qt-wasm-9.4`; `qt-wasm` stays at 9.3.
+
+- **Pin:** `upstream.lock` → `v9.4` (`4b7b4b26`) and the 9.4 release catalog. 18 of 20 patches apply unchanged. `boot.c.patch` and
+  `build.zuo.patch` were re-merged: upstream added a Windows console function to `init_foreign` and a `dll_via_temp.o` target exactly where
+  our blocks start; both sides are kept. No overlay file collides with a file of 9.4, `rktio.h` is unchanged, all package patches apply.
+- **pb boot files without network:** in the pristine 9.4 tree (before `apply`), `cd racket/src/ChezScheme && racket ../rktboot/main.rkt
+  --machine pb` creates `boot/pb` from the sources with the host Racket (2:15 min). This is upstream's own `pb-build` path and replaces the clone of `racket/pb`.
+- **Same Chez version number:** 9.3 and 9.4 both report `0a050001` although the Chez sources differ. Never mix their trees; start from `reset --hard` + `clean -ffdx`.
+- **Native deps do not depend on the Racket version:** `racket/src/build-*-em`, `pkgconfig-em` and `.wasm-cache` (source tarballs) can be copied
+  from the older tree, provided the clone stays at the same absolute path (`.work/racket`; the `.pc` files hold it).
+- **No cache knows the Emscripten version.** Neither the build key (`build/cache.rkt`: pin, delta, deps, packages) nor the state of the native
+  deps (`wasm-deps/deps.sh` `wasm_dep_manifest_hash`: version, tarball, flags, recipe) contains it. After switching emsdk, delete or move away
+  `racket/src/build` and `racket/src/build-*-em` in the clone and `.work/runtime-cache`. Not affected (pure `tpb32l` bytecode): `sdk-cache`, `pkg-catalog`,
+  `consume-work`, `app-payload-cache` as far as packages go; its `share.data` starts from the runtime cache but holds no compiled C code.
+  The version itself is pinned nowhere in this repo. `wasm-deps/deps/glib.sh` works around a gap of emcc 4.0.7 (`ppoll` declared, not implemented); check it again.

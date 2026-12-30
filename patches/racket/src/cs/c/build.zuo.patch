@@ -1,5 +1,5 @@
 diff --git a/racket/src/cs/c/build.zuo b/racket/src/cs/c/build.zuo
-index b4e92ee..61a2d05 100644
+index 94eee70..702f97f 100644
 --- a/racket/src/cs/c/build.zuo
 +++ b/racket/src/cs/c/build.zuo
 @@ -54,6 +54,35 @@
@@ -92,7 +92,7 @@ index b4e92ee..61a2d05 100644
    (define boot-objs
      (append (list boot.o)
              (list (at-dir CS m "boot" m (.a "kernel")))
-@@ -407,10 +474,14 @@
+@@ -408,10 +475,14 @@
       `([:target build ()
                  ,(lambda (token)
                     (build/dep (find-target "build-racketcs" the-targets) token)
@@ -111,7 +111,7 @@ index b4e92ee..61a2d05 100644
                  :recur]
  
         [:target build-and-prepare ()
-@@ -444,10 +515,21 @@
+@@ -445,10 +516,21 @@
                                                    'vars (hash 'BOOTFILE_RACKET (lookup 'RACKET)))))
                          (build (find-target "scheme" host-targets-at) token)]))
                     (build/dep (find-target "bootfiles" the-targets) token)
@@ -135,7 +135,7 @@ index b4e92ee..61a2d05 100644
                  :recur]
  
         ,(if windows?
-@@ -672,13 +754,31 @@
+@@ -676,13 +758,31 @@
                           ,(at-source "../../ChezScheme/c/self-exe.c")
                           ,(at-source "path_replace.inc")
                           ,(at-source "boot.h")
@@ -168,10 +168,10 @@ index b4e92ee..61a2d05 100644
                                       [config (config-include config
                                                               (at-dir CS m "boot" m)
                                                               (at-source "../../rktio")
-@@ -691,6 +791,331 @@
-                               (at-source "../../start/MemoryModule.c")
+@@ -700,6 +800,330 @@
+                    (c-compile dll_via_temp.o
+                               (at-source "../../start/dll_via_temp.c")
                                config))]
- 
 +       ;; --- WASM/Emscripten link (the `wasm` target below) ---------------
 +       ;; Racket's Emscripten entry point, compiled with emcc (CC).
 +       [:target ,main_em.o (,(at-source "main_em.c")
@@ -496,11 +496,10 @@ index b4e92ee..61a2d05 100644
 +                   (shell/wait (map string->shell node-args))
 +                   (shell/wait (map string->shell browser-args)))
 +                :recur]
-+
+ 
         [:target ,racket.boot (,(find-target "racket.so" cs-targets))
                  ,(lambda (path token)
-                    (scheme "--script" (at-source "convert-to-boot.ss")
-@@ -765,7 +1187,11 @@
+@@ -775,7 +1199,11 @@
                                   token))])]
             [(or (not (equal? (lookup 'BOOTFILE_RACKET) ""))
                  (not (equal? (lookup 'RACKET) "")))
@@ -513,7 +512,7 @@ index b4e92ee..61a2d05 100644
              (when xpatch?
                (error "cross build needs --enable-scheme=SCHEME or --enable-racket=auto"))
              `([:target bootfiles ()
-@@ -878,7 +1304,19 @@
+@@ -889,7 +1317,19 @@
                  ,(lambda (token)
                     (install #f)
                     (setup))]
@@ -534,7 +533,7 @@ index b4e92ee..61a2d05 100644
         [:target plain-install ()
                  ,(lambda (token)
                     (install #f))]
-@@ -1092,32 +1530,39 @@
+@@ -1103,32 +1543,39 @@
                   (list petite-v.boot scheme-v.boot racket-v.boot)
                   (list "petite.boot" "scheme.boot" "racket.boot")))])
  
@@ -597,7 +596,7 @@ index b4e92ee..61a2d05 100644
      (call-with-dest-racket
       (lambda (bindir dest-racket)
         (define copytree-racket (and cross? (hash-ref (config-bootstrap-racket) 'racket)))
-@@ -1125,13 +1570,37 @@
+@@ -1136,13 +1583,37 @@
                                     (hash-set config 'copytree-prepared-setup-files #t)
                                     config))
         (maybe-copytree copytree-config dest-racket copytree-racket at-dir)

@@ -1,5 +1,5 @@
 diff --git a/racket/src/cs/c/boot.c b/racket/src/cs/c/boot.c
-index aa703d0251..087165ff4c 100644
+index 7486ad8..bd63e03 100644
 --- a/racket/src/cs/c/boot.c
 +++ b/racket/src/cs/c/boot.c
 @@ -30,6 +30,27 @@
@@ -30,10 +30,10 @@ index aa703d0251..087165ff4c 100644
  #ifdef PBCHUNK_REGISTER
  static void register_pbchunks();
  #endif
-@@ -126,7 +147,38 @@ static void run_cross_server(char **argv)
- static void init_foreign(void)
- {
- # include "rktio.inc"
+@@ -142,7 +163,38 @@ static void init_foreign(void)
+ #ifdef WIN32
+   Sforeign_symbol("(cs)ee_write_chars", ee_write_chars);
+ #endif
 +# ifdef RACKET_EXTRA_FOREIGN_INC
 +   /* Build-time hook for registering extra foreign symbols alongside
 +      rktio's. Defined to a filename via -DRACKET_EXTRA_FOREIGN_INC=...
@@ -69,7 +69,7 @@ index aa703d0251..087165ff4c 100644
  
  void racket_boot(racket_boot_arguments_t *ba)
  {
-@@ -139,6 +191,18 @@ void racket_boot(racket_boot_arguments_t *ba)
+@@ -155,6 +207,18 @@ void racket_boot(racket_boot_arguments_t *ba)
      rktio_set_dll_procs(ba->dll_open, ba->dll_find_object, ba->dll_close);
  #endif
  
@@ -88,7 +88,7 @@ index aa703d0251..087165ff4c 100644
    Sscheme_register_signal_registerer(rktio_will_modify_os_signal_handler);
  
    Sscheme_init(NULL);
-@@ -212,7 +276,9 @@ void racket_boot(racket_boot_arguments_t *ba)
+@@ -228,7 +292,9 @@ void racket_boot(racket_boot_arguments_t *ba)
  # endif
    }
  
@@ -98,7 +98,7 @@ index aa703d0251..087165ff4c 100644
  
    if (cross_server) {
      /* Don't run Racket as usual. Instead, load the patch
-@@ -250,10 +316,12 @@ void racket_boot(racket_boot_arguments_t *ba)
+@@ -266,10 +332,12 @@ void racket_boot(racket_boot_arguments_t *ba)
  #ifdef RACKET_AS_BOOT
      {
        ptr c, start, apply;
