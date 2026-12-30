@@ -3119,3 +3119,13 @@ Branch `qt-wasm-9.4`; `qt-wasm` stays at 9.3.
   `racket/src/build` and `racket/src/build-*-em` in the clone and `.work/runtime-cache`. Not affected (pure `tpb32l` bytecode): `sdk-cache`, `pkg-catalog`,
   `consume-work`, `app-payload-cache` as far as packages go; its `share.data` starts from the runtime cache but holds no compiled C code.
   The version itself is pinned nowhere in this repo. `wasm-deps/deps/glib.sh` works around a gap of emcc 4.0.7 (`ppoll` declared, not implemented); check it again.
+
+### Package patches found with 9.4 and the teaching packages
+
+- `drracket-core-lib/find-exe-optional.patch`: DrRacket 9.4 calls `(find-exe)` while it starts (for the new option "Run program in separate
+  process"). There is no racket executable in the image, so DrRacket did not start.
+- `draw-lib/jpeg-result-types.patch`: seven functions of the libjpeg binding had wrong result types (`_void` for `int` and the reverse). Harmless
+  natively, a trap in wasm ("function signature mismatch") that ends the whole program at the first JPEG. **The 9.3 image has the same bug.**
+  The Stepper loads JPEG icons when DrRacket starts, so `htdp-lib` made it visible.
+- `drracket-core-lib/keep-zo-without-source.patch`: DrRacket's compilation manager deletes the `.zo` of a module without source. It only reaches `compiled/`
+  with the instrumentation `test-coverage`, the default of `#lang htdp/*`; the first Run then deleted `htdp/bsl/lang/reader` and failed.

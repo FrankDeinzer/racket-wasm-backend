@@ -1,0 +1,31 @@
+diff --git a/draw-lib/racket/draw/unsafe/jpeg.rkt b/draw-lib/racket/draw/unsafe/jpeg.rkt
+--- a/draw-lib/racket/draw/unsafe/jpeg.rkt
++++ b/draw-lib/racket/draw/unsafe/jpeg.rkt
+@@ -744,19 +744,20 @@
+                 1)])
+     (values samps  (ptr-ref samps _pointer))))
+ 
++;; WASM: the result types must match jpeglib.h exactly; a call through a wrong function type traps and ends the whole program.
+ (define-jpeg/private jpeg_CreateDecompress (_fun _j_decompress_ptr _int _int -> _void))
+ (define-jpeg/private jpeg_resync_to_restart _fpointer) ; (_fun _j_decompress_ptr _int -> _jbool))
+-(define-jpeg jpeg_read_header (_fun #:callback-exns? callback-atomic? _j_decompress_ptr _jbool -> _void))
+-(define-jpeg jpeg_start_decompress (_fun #:callback-exns? callback-atomic? _j_decompress_ptr -> _void))
+-(define-jpeg jpeg_read_scanlines (_fun #:callback-exns? callback-atomic? _j_decompress_ptr _pointer _int -> _void))
++(define-jpeg jpeg_read_header (_fun #:callback-exns? callback-atomic? _j_decompress_ptr _jbool -> _int))
++(define-jpeg jpeg_start_decompress (_fun #:callback-exns? callback-atomic? _j_decompress_ptr -> _int))
++(define-jpeg jpeg_read_scanlines (_fun #:callback-exns? callback-atomic? _j_decompress_ptr _pointer _int -> _int))
+ (define-jpeg jpeg_finish_decompress (_fun #:callback-exns? callback-atomic? _j_decompress_ptr -> _int))
+ 
+ (define-jpeg/private jpeg_CreateCompress (_fun _j_compress_ptr _int _int -> _void))
+-(define-jpeg jpeg_set_defaults (_fun _j_compress_ptr -> _int))
+-(define-jpeg jpeg_set_quality (_fun _j_compress_ptr _int _jbool -> _int))
++(define-jpeg jpeg_set_defaults (_fun _j_compress_ptr -> _void))
++(define-jpeg jpeg_set_quality (_fun _j_compress_ptr _int _jbool -> _void))
+ (define-jpeg jpeg_start_compress (_fun #:callback-exns? callback-atomic? _j_compress_ptr _jbool -> _void))
+-(define-jpeg jpeg_write_scanlines (_fun #:callback-exns? callback-atomic? _j_compress_ptr _pointer _int -> _void))
+-(define-jpeg/private jpeg_finish_compress* (_fun #:callback-exns? callback-atomic? _j_compress_ptr -> _int)
++(define-jpeg jpeg_write_scanlines (_fun #:callback-exns? callback-atomic? _j_compress_ptr _pointer _int -> _int))
++(define-jpeg/private jpeg_finish_compress* (_fun #:callback-exns? callback-atomic? _j_compress_ptr -> _void)
+   #:c-id jpeg_finish_compress)
+ 
+ (define (jpeg_finish_compress m)

@@ -1,0 +1,14 @@
+diff --git a/drracket-core-lib/drracket/private/init.rkt b/drracket-core-lib/drracket/private/init.rkt
+--- a/drracket-core-lib/drracket/private/init.rkt
++++ b/drracket-core-lib/drracket/private/init.rkt
+@@ -36,7 +36,9 @@
+   
+   (define system-security-guard (current-security-guard))
+ 
+-  (define system-exec-file-path (find-exe))
++  ;; WASM: there is no racket executable, and `find-exe` raises, so DrRacket did not start (new in 9.4).
++  ;; Only the option "Run program in separate process" (off by default) needs the path.
++  (define system-exec-file-path (with-handlers ([exn:fail? (λ (x) #f)]) (find-exe)))
+ 
+   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   ;;

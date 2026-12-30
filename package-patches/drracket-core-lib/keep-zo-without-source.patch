@@ -1,0 +1,16 @@
+diff --git a/drracket-core-lib/drracket/private/eval-helpers-and-pref-init.rkt b/drracket-core-lib/drracket/private/eval-helpers-and-pref-init.rkt
+--- a/drracket-core-lib/drracket/private/eval-helpers-and-pref-init.rkt
++++ b/drracket-core-lib/drracket/private/eval-helpers-and-pref-init.rkt
+@@ -208,8 +208,11 @@
+     ;; Install the compilation manager:
+     (current-parallel-lock-shutdown-evt (make-custodian-box (current-custodian) #t))
+     (parallel-lock-client module-language-parallel-lock-client)
++    ;; WASM: #f instead of #t.  #t deletes the .zo of every module without a source file, and the packages of the image have
++    ;; no sources.  In the modes with an own bytecode directory (none, debug) nothing is found there; 'test-coverage (the default
++    ;; of the htdp languages) uses `compiled` itself, so the first Run deleted htdp/bsl/lang/reader and failed.
+     (current-load/use-compiled (make-compilation-manager-load/use-compiled-handler 
+-                                #t
++                                #f
+                                 #:security-guard (and use-current-security-guard?
+                                                       (current-security-guard))))
+     (manager-skip-file-handler skip-path?)))
