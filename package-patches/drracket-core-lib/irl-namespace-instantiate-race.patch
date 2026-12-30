@@ -1,0 +1,18 @@
+diff --git a/drracket-core-lib/drracket/private/insulated-read-language.rkt b/drracket-core-lib/drracket/private/insulated-read-language.rkt
+--- a/drracket-core-lib/drracket/private/insulated-read-language.rkt
++++ b/drracket-core-lib/drracket/private/insulated-read-language.rkt
+@@ -345,7 +345,13 @@
+     ;; is in the invocation of the local-member-name in the callback
+     ;; that passes the drracket frame there that requires this to be
+     ;; in the irl namespace.
+-    (namespace-attach-module trusted-namespace 'drracket/syncheck-drracket-button))
++    (namespace-attach-module trusted-namespace 'drracket/syncheck-drracket-button)
++    ;; Instantiate the module before any other thread can see the namespace.
++    ;; The first use used to instantiate it, and with a new tab the GUI thread
++    ;; (reset-irl!) and the REPL thread (call-read-language) do that at the same
++    ;; time: `dynamic-require` does not wait for an instantiation in progress,
++    ;; so one thread saw a half-filled module ("name's binding is missing").
++    (dynamic-require in-irl-namespace.rkt #f))
+   ns)
+ 
+ (define (pick-new-language text all-languages module-language
