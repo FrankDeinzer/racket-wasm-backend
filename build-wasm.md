@@ -3116,8 +3116,8 @@ Branch `qt-wasm-9.4`; `qt-wasm` stays at 9.3.
   from the older tree, provided the clone stays at the same absolute path (`.work/racket`; the `.pc` files hold it).
 - **No cache knows the Emscripten version.** Neither the build key (`build/cache.rkt`: pin, delta, deps, packages) nor the state of the native
   deps (`wasm-deps/deps.sh` `wasm_dep_manifest_hash`: version, tarball, flags, recipe) contains it. After switching emsdk, delete or move away
-  `racket/src/build` and `racket/src/build-*-em` in the clone and `.work/runtime-cache`. Not affected (pure `tpb32l` bytecode): `sdk-cache`, `pkg-catalog`,
-  `consume-work`, `app-payload-cache` as far as packages go; its `share.data` starts from the runtime cache but holds no compiled C code.
+  `racket/src/build`, `racket/src/build-*-em` and `racket/src/pkgconfig-em` in the clone, `.work/runtime-cache` and `.work/app-payload-cache`. Not affected
+  (pure `tpb32l` bytecode or sources): `sdk-cache`, `pkg-catalog`, `consume-work`, `.wasm-cache`. A fresh emsdk downloads the zlib port (`-sUSE_ZLIB=1`) on first use.
   The version itself is pinned nowhere in this repo. `wasm-deps/deps/glib.sh` works around a gap of emcc 4.0.7 (`ppoll` declared, not implemented); check it again.
 
 ### Package patches found with 9.4 and the teaching packages
