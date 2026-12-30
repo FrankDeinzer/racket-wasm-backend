@@ -3118,7 +3118,8 @@ Branch `qt-wasm-9.4`; `qt-wasm` stays at 9.3.
   deps (`wasm-deps/deps.sh` `wasm_dep_manifest_hash`: version, tarball, flags, recipe) contains it. After switching emsdk, delete or move away
   `racket/src/build`, `racket/src/build-*-em` and `racket/src/pkgconfig-em` in the clone, `.work/runtime-cache` and `.work/app-payload-cache`. Not affected
   (pure `tpb32l` bytecode or sources): `sdk-cache`, `pkg-catalog`, `consume-work`, `.wasm-cache`. A fresh emsdk downloads the zlib port (`-sUSE_ZLIB=1`) on first use.
-  The version itself is pinned nowhere in this repo. `wasm-deps/deps/glib.sh` works around a gap of emcc 4.0.7 (`ppoll` declared, not implemented); check it again.
+  The version itself is pinned nowhere in this repo. Emscripten 5.0.5 implements `ppoll`, so the workaround in `wasm-deps/deps/glib.sh` is gone. **A build with 4.0.7 needs it back** (`git show f579731:wasm-deps/deps/glib.sh`).
+- **Emscripten 5.0.5** builds everything else without a change. The compiled boot files (`*-pbchunk.boot`) differ from build to build: always take them and the C objects from the same build.
 
 ### Package patches found with 9.4 and the teaching packages
 
